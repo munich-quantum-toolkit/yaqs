@@ -6,6 +6,8 @@ requires = [ "uv-build>=0.13,<0.14" ]
 [project]
 name = "mqt-yaqs"
 version = "0.7.1.dev0"
+import-names = [ "mqt.yaqs" ]
+import-namespaces = [ "mqt" ]
 description = "Scalable simulation and characterization for open systems, noisy circuits, and realistic hardware"
 readme = "README.md"
 keywords = [ "MQT", "quantum-computing", "quantum-simulation", "tensor-networks" ]
