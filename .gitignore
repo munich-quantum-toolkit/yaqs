@@ -55,7 +55,6 @@ venv/
 
 # Versioning
 python/**/_version.py
-src/**/_version.py
 
 # Editors
 .idea/

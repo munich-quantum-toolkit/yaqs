@@ -1,10 +1,11 @@
 [build-system]
-build-backend = "hatchling.build"
-requires = [ "hatch-vcs", "hatchling" ]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.13,<0.14" ]
 
 
 [project]
 name = "mqt-yaqs"
+version = "0.7.1.dev0"
 description = "Scalable simulation and characterization for open systems, noisy circuits, and realistic hardware"
 readme = "README.md"
 keywords = [ "MQT", "quantum-computing", "quantum-simulation", "tensor-networks" ]
@@ -31,7 +32,6 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Quantum Computing",
   "Typing :: Typed",
 ]
-dynamic = [ "version" ]
 dependencies = [
   "cma>=4",
   "numba>=0.61",
@@ -103,21 +103,14 @@ docs = [
 ]
 
 
-[tool.hatch.version]
-source = "vcs"
-
-[tool.hatch.build.hooks.vcs]
-version-file = "src/mqt/yaqs/_version.py"
-
-[tool.hatch.build.targets.wheel]
-packages = [ "src/mqt" ]
-
-
 [tool.uv]
 required-version = ">=0.13.4"
 
 [tool.uv.sources]
 mqt-yaqs = { workspace = true }
+
+[tool.uv.build-backend]
+module-name = "mqt.yaqs"
 
 
 [tool.ruff]
@@ -163,12 +156,6 @@ future-annotations = true
 GH200 = "We use Renovate instead of Dependabot"
 PC160 = "We use a mirror of crate-ci/typos"
 PC170 = "We do not use rST files anymore"
-
-
-[tool.check-sdist]
-sdist-only = [
-  "src/mqt/yaqs/_version.py",
-]
 
 
 [tool.pyproject-fmt]
