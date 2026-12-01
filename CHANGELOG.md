@@ -323,8 +323,6 @@ for previous changelogs._
 [0.3.2]: https://github.com/munich-quantum-toolkit/yaqs/releases/tag/v0.3.2
 [0.3.1]: https://github.com/munich-quantum-toolkit/yaqs/releases/tag/v0.3.1
 
-<!-- PR links -->
-
 <!-- PR links (sorted by PR number in descending order) -->
 
 [#693]: https://github.com/munich-quantum-toolkit/yaqs/pull/693
