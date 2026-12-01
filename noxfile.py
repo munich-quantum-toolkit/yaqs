@@ -18,7 +18,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -31,7 +30,6 @@ if TYPE_CHECKING:
 
 nox.needs_version = ">=2026.10.20"
 nox.options.default_venv_backend = "uv"
-
 
 PYPROJECT = nox.project.load_toml("pyproject.toml")
 PYTHON_VERSIONS = nox.project.python_versions(PYPROJECT)
@@ -79,9 +77,6 @@ expectation = complex(result.expectation_values[0][-1])
 if not math.isfinite(expectation.real) or not math.isfinite(expectation.imag):
     raise RuntimeError("The installed-wheel analog smoke test returned an invalid expectation value")
 """
-
-if os.environ.get("CI", None):
-    nox.options.error_on_missing_interpreters = True
 
 
 @nox.session(reuse_venv=True, default=True)
