@@ -85,7 +85,6 @@ dev = [
 test = [
   "pytest>=9.0.1",
   "pytest-cov>=7.1",
-  "pytest-sugar>=1.1.1",
   "pytest-xdist[psutil]>=3.8",
 ]
 docs = [
@@ -216,8 +215,6 @@ strict = true
 testpaths = [ "tests" ]
 
 
-[tool.coverage]
-
 [tool.coverage.run]
 source = [ "mqt.yaqs" ]
 parallel = true
@@ -227,11 +224,14 @@ disable_warnings = [
 core = "sysmon"
 
 [tool.coverage.report]
+precision = 1
 exclude_also = [
   "@overload",                 # Overloads are only for static typing
   '\.\.\.',
   "def __dir__()",             # Ignore __dir__ method that exists mainly for better IDE support
   "if TYPE_CHECKING:",
   "raise AssertionError",
-  "raise NotImplementedError"
+  "raise NotImplementedError",
 ]
+skip_empty = true
+show_missing = true
