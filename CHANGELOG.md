@@ -16,6 +16,8 @@ releases may include breaking changes.
 
 ### Changed
 
+- update [munich-quantum-toolkit/workflows] to `v3.0.0` ([#702])
+  ([**@denialhaag**])
 - require Python 3.11.5 or newer ([#687]) ([**@denialhaag**])
 - cached the thread-pool controller in dense matrix exponentials ([#655])
   ([**@Pouri96**])
@@ -325,6 +327,7 @@ for previous changelogs._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#702]: https://github.com/munich-quantum-toolkit/yaqs/pull/702
 [#693]: https://github.com/munich-quantum-toolkit/yaqs/pull/693
 [#687]: https://github.com/munich-quantum-toolkit/yaqs/pull/687
 [#655]: https://github.com/munich-quantum-toolkit/yaqs/pull/655
@@ -450,3 +453,4 @@ for previous changelogs._
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Common Changelog]: https://common-changelog.org
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
+[munich-quantum-toolkit/workflows]: https://github.com/munich-quantum-toolkit/workflows
