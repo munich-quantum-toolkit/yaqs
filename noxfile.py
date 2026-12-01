@@ -33,7 +33,8 @@ nox.needs_version = ">=2026.10.20"
 nox.options.default_venv_backend = "uv"
 
 
-PYTHON_ALL_VERSIONS = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+PYPROJECT = nox.project.load_toml("pyproject.toml")
+PYTHON_VERSIONS = nox.project.python_versions(PYPROJECT)
 
 _CAPPED_NUMERICAL_THREADS = {
     "MKL_NUM_THREADS": "1",
@@ -89,7 +90,7 @@ def lint(session: nox.Session) -> None:
     mqt.nox.lint(session)
 
 
-@nox.session(python=PYTHON_ALL_VERSIONS, reuse_venv=True, default=True)
+@nox.session(python=PYTHON_VERSIONS, reuse_venv=True, default=True)
 def tests(session: nox.Session) -> None:
     """Run the test suite."""
     if "--cov" in session.posargs:
@@ -97,7 +98,7 @@ def tests(session: nox.Session) -> None:
     mqt.nox.tests(session, install_args=["--all-extras"], pytest_args=["-m", "not release and not jit"])
 
 
-@nox.session(python=PYTHON_ALL_VERSIONS, reuse_venv=True, venv_backend="uv")
+@nox.session(python=PYTHON_VERSIONS, reuse_venv=True, venv_backend="uv")
 def minimums(session: nox.Session) -> None:
     """Test the minimum versions of dependencies."""
     if "--cov" in session.posargs:
