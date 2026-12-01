@@ -7,7 +7,10 @@
 # Licensed under the MIT License
 
 # /// script
-# dependencies = ["nox"]
+# dependencies = [
+#   "nox>=2026.10.20",
+#   "mqt-nox~=1.0.2",
+# ]
 # ///
 
 """Nox sessions."""
@@ -15,19 +18,18 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
 import os
-import shutil
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import mqt.nox
 import nox
 
 if TYPE_CHECKING:
-    from collections.abc import Generator, Mapping, Sequence
+    from collections.abc import Mapping, Sequence
 
-nox.needs_version = ">=2025.10.16"
+nox.needs_version = ">=2026.10.20"
 nox.options.default_venv_backend = "uv"
 
 
@@ -81,71 +83,26 @@ if os.environ.get("CI", None):
     nox.options.error_on_missing_interpreters = True
 
 
-@contextlib.contextmanager
-def preserve_lockfile() -> Generator[None]:
-    """Preserve the lockfile by moving it to a temporary directory."""
-    with tempfile.TemporaryDirectory() as temp_dir_name:
-        shutil.move("uv.lock", f"{temp_dir_name}/uv.lock")
-        try:
-            yield
-        finally:
-            shutil.move(f"{temp_dir_name}/uv.lock", "uv.lock")
-
-
 @nox.session(reuse_venv=True, default=True)
 def lint(session: nox.Session) -> None:
     """Run the linter."""
-    if shutil.which("prek") is None:
-        session.install("prek")
-
-    session.run("prek", "run", "--all-files", *session.posargs, external=True)
-
-
-def _run_tests(
-    session: nox.Session,
-    *,
-    install_args: Sequence[str] = (),
-    run_args: Sequence[str] = (),
-) -> None:
-    env = {"UV_PROJECT_ENVIRONMENT": session.virtualenv.location}
-
-    if "--cov" in session.posargs:
-        # disable Numba JIT coverage
-        env["NUMBA_DISABLE_JIT"] = "1"
-
-    session.run(
-        "uv",
-        "run",
-        "--no-dev",  # do not auto-install dev dependencies
-        "--group",
-        "test",
-        "--all-extras",
-        *install_args,
-        "pytest",
-        *run_args,
-        *session.posargs,
-        "--cov-config=pyproject.toml",
-        env=env,
-    )
+    mqt.nox.lint(session)
 
 
 @nox.session(python=PYTHON_ALL_VERSIONS, reuse_venv=True, default=True)
 def tests(session: nox.Session) -> None:
     """Run the test suite."""
-    _run_tests(session, run_args=["-m", "not release and not jit"])
+    if "--cov" in session.posargs:
+        session.env["NUMBA_DISABLE_JIT"] = "1"
+    mqt.nox.tests(session, install_args=["--all-extras"], pytest_args=["-m", "not release and not jit"])
 
 
 @nox.session(python=PYTHON_ALL_VERSIONS, reuse_venv=True, venv_backend="uv")
 def minimums(session: nox.Session) -> None:
     """Test the minimum versions of dependencies."""
-    with preserve_lockfile():
-        _run_tests(
-            session,
-            install_args=["--resolution=lowest-direct"],
-            run_args=["-Wdefault", "-m", "not release and not jit"],
-        )
-        env = {"UV_PROJECT_ENVIRONMENT": session.virtualenv.location}
-        session.run("uv", "tree", "--frozen", env=env)
+    if "--cov" in session.posargs:
+        session.env["NUMBA_DISABLE_JIT"] = "1"
+    mqt.nox.minimums(session, install_args=["--all-extras"], pytest_args=["-m", "not release and not jit"])
 
 
 def _run_focused_tests(
