@@ -1757,9 +1757,7 @@ dev = [
 ]
 docs = [
     { name = "furo" },
-    { name = "jupyter-cache" },
     { name = "myst-nb" },
-    { name = "nbformat" },
     { name = "qiskit", extra = ["visualization"] },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
@@ -1814,9 +1812,7 @@ dev = [
 ]
 docs = [
     { name = "furo", specifier = ">=2025.12.19" },
-    { name = "jupyter-cache", specifier = ">=1" },
     { name = "myst-nb", specifier = ">=1.4" },
-    { name = "nbformat", specifier = ">=5.10" },
     { name = "qiskit", extras = ["visualization"], specifier = ">=2.1,<3" },
     { name = "sphinx", specifier = ">=9" },
     { name = "sphinx-autoapi", specifier = ">=3.6" },

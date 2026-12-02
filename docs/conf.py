@@ -76,7 +76,6 @@ extensions = [
     "sphinxcontrib.bibtex",
     "sphinxext.opengraph",
     "yaqs_api",
-    "yaqs_examples",
 ]
 
 source_suffix = [".rst", ".md"]
@@ -84,7 +83,6 @@ nitpicky = True
 
 exclude_patterns = [
     "_build",
-    "_outputs",
     "**.ipynb_checkpoints",
     "**.jupyter_cache",
     "**jupyter_execute",
@@ -126,7 +124,7 @@ myst_heading_anchors = 3
 
 nb_execution_mode = "cache"
 nb_execution_raise_on_error = True
-nb_execution_cache_path = os.environ.get("YAQS_DOCS_CACHE", str(ROOT / "docs" / "_build" / ".jupyter_cache"))
+nb_execution_cache_path = str(ROOT / "docs" / "_build" / ".jupyter_cache")
 # MyST-NB does not know sphinx-llm's builder name. Preserve figures instead of
 # selecting only their text representation in the generated Markdown.
 nb_mime_priority_overrides = [
@@ -275,9 +273,6 @@ autoapi_python_use_implicit_namespaces = True
 autoapi_python_class_content = "both"
 autoapi_root = "api"
 autoapi_add_toctree_entry = False
-autoapi_ignore = [
-    "*/**/_version.py",
-]
 autoapi_options = [
     "members",
     "show-inheritance",

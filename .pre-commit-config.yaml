@@ -10,10 +10,6 @@
 
 minimum_prek_version: "0.6.0"
 
-# Saved notebooks are generated from the checked Markdown cells. Formatting their
-# copies would invalidate the output manifest and repeat checks of the same code.
-exclude: ^docs/_outputs/.*\.ipynb$
-
 ci:
   autoupdate_commit_msg: "⬆️🪝 update pre-commit hooks"
   autoupdate_schedule: quarterly
