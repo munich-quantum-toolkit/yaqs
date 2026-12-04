@@ -158,6 +158,25 @@ PC160 = "We use a mirror of crate-ci/typos"
 PC170 = "We do not use rST files anymore"
 
 
+[tool.check-sdist]
+git-only = [
+  "docs/*",
+  "images/*",
+  "tests/*",
+  ".git_archival.txt",
+  ".gitattributes",
+  ".gitignore",
+  ".license-tools-config.json",
+  ".readthedocs.yaml",
+  ".rumdl.toml",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "sitecustomize.py",
+  "UPGRADING.md",
+  "uv.lock",
+]
+
+
 [tool.pyproject-fmt]
 generate_python_version_classifiers = false
 table_format = "long"
