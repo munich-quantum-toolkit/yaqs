@@ -47,16 +47,16 @@ needed.
 Analog, digital, and analog–digital simulations support both noiseless and noisy
 dynamics.
 
-| Capability                                                                                                              | What users can do                                                                                                       |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [Analog simulation](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/analog_simulation.html)                 | Simulate large quantum systems using tensor networks and Monte Carlo methods.                                           |
-| [Digital simulation](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/circuit_observables.html)              | Simulate quantum circuits using tensor networks and sample measurement outcomes.                                        |
-| [Analog–digital simulation](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/digital_analog_simulation.html) | Combine analog evolution and quantum circuits in one simulation.                                                        |
-| [Equivalence checking](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/equivalence_checking.html)           | Check whether two quantum circuits behave the same, measure differences, and study the effects of noise on compilation. |
-| [Environmental memory](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/characterization.html)               | Study a system's environment and understand memory effects from past interactions.                                      |
-| [Surrogate models](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/memory_surrogate.html)                   | Train models to predict dynamics that depend on past interactions (non-Markovian dynamics; requires PyTorch).           |
-| [Noise characterization](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/digital_twin.html)                 | Learn a system's noise model from its observed dynamics.                                                                |
-| [Hardware modeling](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/hamiltonians.html)                      | Use device Hamiltonians together with realistic noise models.                                                           |
+| Capability                                                                                                           | What users can do                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [Analog simulation](https://mqt.readthedocs.io/projects/yaqs/latest/examples/analog_simulation.html)                 | Simulate large quantum systems using tensor networks and Monte Carlo methods.                                           |
+| [Digital simulation](https://mqt.readthedocs.io/projects/yaqs/latest/examples/circuit_observables.html)              | Simulate quantum circuits using tensor networks and sample measurement outcomes.                                        |
+| [Analog–digital simulation](https://mqt.readthedocs.io/projects/yaqs/latest/examples/digital_analog_simulation.html) | Combine analog evolution and quantum circuits in one simulation.                                                        |
+| [Equivalence checking](https://mqt.readthedocs.io/projects/yaqs/latest/examples/equivalence_checking.html)           | Check whether two quantum circuits behave the same, measure differences, and study the effects of noise on compilation. |
+| [Environmental memory](https://mqt.readthedocs.io/projects/yaqs/latest/examples/characterization.html)               | Study a system's environment and understand memory effects from past interactions.                                      |
+| [Surrogate models](https://mqt.readthedocs.io/projects/yaqs/latest/examples/memory_surrogate.html)                   | Train models to predict dynamics that depend on past interactions (non-Markovian dynamics; requires PyTorch).           |
+| [Noise characterization](https://mqt.readthedocs.io/projects/yaqs/latest/examples/digital_twin.html)                 | Learn a system's noise model from its observed dynamics.                                                                |
+| [Hardware modeling](https://mqt.readthedocs.io/projects/yaqs/latest/examples/hamiltonians.html)                      | Use device Hamiltonians together with realistic noise models.                                                           |
 
 If you have any questions, feel free to create a
 [discussion](https://github.com/munich-quantum-toolkit/yaqs/discussions) or an
@@ -80,13 +80,13 @@ python -m pip install mqt.yaqs
 ```
 
 See the
-[installation guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/installation.html)
+[installation guide](https://mqt.readthedocs.io/projects/yaqs/latest/installation.html)
 for environment setup and development installation.
 
 Optional extras support
-[OpenQASM 3 input](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/circuit_observables.html)
+[OpenQASM 3 input](https://mqt.readthedocs.io/projects/yaqs/latest/examples/circuit_observables.html)
 (`qasm3`) and
-[surrogate training and prediction](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/memory_surrogate.html)
+[surrogate training and prediction](https://mqt.readthedocs.io/projects/yaqs/latest/examples/memory_surrogate.html)
 (`torch`). The linked guides include installation steps.
 
 ### Noisy analog evolution
@@ -112,7 +112,7 @@ if __name__ == "__main__":
 ```
 
 For more information, read the
-[analog simulation guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/analog_simulation.html).
+[analog simulation guide](https://mqt.readthedocs.io/projects/yaqs/latest/examples/analog_simulation.html).
 
 ### Noisy circuit simulation
 
@@ -141,7 +141,7 @@ if __name__ == "__main__":
 ```
 
 For more information, read the
-[shot-readout guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/circuit_shots.html).
+[shot-readout guide](https://mqt.readthedocs.io/projects/yaqs/latest/examples/circuit_shots.html).
 
 ### Environmental memory characterization
 
@@ -164,20 +164,20 @@ if __name__ == "__main__":
 ```
 
 For more information, read the
-[memory characterization guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/characterization.html).
+[memory characterization guide](https://mqt.readthedocs.io/projects/yaqs/latest/examples/characterization.html).
 
 Trajectory count, time-step size, and MPS truncation affect numerical accuracy;
 see the
-[simulation parameter guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/simulation_parameters.html).
+[simulation parameter guide](https://mqt.readthedocs.io/projects/yaqs/latest/examples/simulation_parameters.html).
 
 The examples use default parallel execution. See the
-[execution guide](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/simulator_initialization.html)
+[execution guide](https://mqt.readthedocs.io/projects/yaqs/latest/examples/simulator_initialization.html)
 for worker controls.
 
 **Documentation:**
-[Quickstart](https://mqt.readthedocs.io/projects/yaqs/en/latest/examples/quickstart.html)
+[Quickstart](https://mqt.readthedocs.io/projects/yaqs/latest/examples/quickstart.html)
 ·
-[API reference](https://mqt.readthedocs.io/projects/yaqs/en/latest/api/mqt/yaqs/index.html)
+[API reference](https://mqt.readthedocs.io/projects/yaqs/latest/api/mqt/yaqs/index.html)
 ·
 [Full documentation](https://mqt.readthedocs.io/projects/yaqs)
 
@@ -218,7 +218,7 @@ To support this endeavor, please consider:
   requests
 - Citing the MQT in your publications (see [Cite This](#cite-this))
 - Citing our research in your publications (see
-  [References](https://mqt.readthedocs.io/projects/yaqs/en/latest/references.html))
+  [References](https://mqt.readthedocs.io/projects/yaqs/latest/references.html))
 - Using the MQT in research and teaching, and sharing feedback and use cases
 - Sponsoring us on GitHub: <https://github.com/sponsors/munich-quantum-toolkit>
 

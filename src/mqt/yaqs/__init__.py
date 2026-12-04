@@ -14,8 +14,6 @@ of noise in quantum systems.
 
 from __future__ import annotations
 
-from ._version import version as __version__
-from ._version import version_tuple as version_info
 from .core.data_structures.hamiltonian import Hamiltonian
 from .core.data_structures.mpo import MPO
 from .core.data_structures.mps import MPS
@@ -48,6 +46,4 @@ __all__ = [
     "SimulationProgram",
     "Simulator",
     "State",
-    "__version__",
-    "version_info",
 ]

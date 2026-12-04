@@ -57,8 +57,6 @@ EXPECTED_PUBLIC_API = frozenset({
     "Simulator",
     "SimulationProgram",
     "State",
-    "__version__",
-    "version_info",
 })
 
 

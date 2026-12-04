@@ -16,6 +16,8 @@ releases may include breaking changes.
 
 ### Changed
 
+- update [munich-quantum-toolkit/workflows] to `v3.0.0` ([#702])
+  ([**@denialhaag**])
 - require Python 3.11.5 or newer ([#687]) ([**@denialhaag**])
 - cached the thread-pool controller in dense matrix exponentials ([#655])
   ([**@Pouri96**])
@@ -27,6 +29,11 @@ releases may include breaking changes.
 - fixed layer sampling in runs without observables ([#643]) ([**@Pouri96**])
 - fixed gate sites in circuits with several quantum registers or none ([#641])
   ([**@Pouri96**])
+
+### Removed
+
+- remove the attributes for querying the version of the Python package ([#702])
+  ([**@denialhaag**])
 
 ## [0.7.0] - 2026-10-13
 
@@ -323,8 +330,9 @@ for previous changelogs._
 [0.3.2]: https://github.com/munich-quantum-toolkit/yaqs/releases/tag/v0.3.2
 [0.3.1]: https://github.com/munich-quantum-toolkit/yaqs/releases/tag/v0.3.1
 
-<!-- PR links -->
+<!-- PR links (sorted by PR number in descending order) -->
 
+[#702]: https://github.com/munich-quantum-toolkit/yaqs/pull/702
 [#693]: https://github.com/munich-quantum-toolkit/yaqs/pull/693
 [#687]: https://github.com/munich-quantum-toolkit/yaqs/pull/687
 [#655]: https://github.com/munich-quantum-toolkit/yaqs/pull/655
@@ -347,43 +355,40 @@ for previous changelogs._
 [#597]: https://github.com/munich-quantum-toolkit/yaqs/pull/597
 [#587]: https://github.com/munich-quantum-toolkit/yaqs/pull/587
 [#583]: https://github.com/munich-quantum-toolkit/yaqs/pull/583
-[#571]: https://github.com/munich-quantum-toolkit/yaqs/pull/571
-[#569]: https://github.com/munich-quantum-toolkit/yaqs/pull/569
 [#575]: https://github.com/munich-quantum-toolkit/yaqs/pull/575
 [#574]: https://github.com/munich-quantum-toolkit/yaqs/pull/574
+[#571]: https://github.com/munich-quantum-toolkit/yaqs/pull/571
+[#569]: https://github.com/munich-quantum-toolkit/yaqs/pull/569
+[#567]: https://github.com/munich-quantum-toolkit/yaqs/pull/567
 [#564]: https://github.com/munich-quantum-toolkit/yaqs/pull/564
 [#561]: https://github.com/munich-quantum-toolkit/yaqs/pull/561
-[#567]: https://github.com/munich-quantum-toolkit/yaqs/pull/567
 [#560]: https://github.com/munich-quantum-toolkit/yaqs/pull/560
-[#545]: https://github.com/munich-quantum-toolkit/yaqs/pull/545
 [#556]: https://github.com/munich-quantum-toolkit/yaqs/pull/556
 [#553]: https://github.com/munich-quantum-toolkit/yaqs/pull/553
+[#545]: https://github.com/munich-quantum-toolkit/yaqs/pull/545
 [#541]: https://github.com/munich-quantum-toolkit/yaqs/pull/541
 [#539]: https://github.com/munich-quantum-toolkit/yaqs/pull/539
 [#529]: https://github.com/munich-quantum-toolkit/yaqs/pull/529
-[#525]: https://github.com/munich-quantum-toolkit/yaqs/pull/525
+[#528]: https://github.com/munich-quantum-toolkit/yaqs/pull/528
 [#527]: https://github.com/munich-quantum-toolkit/yaqs/pull/527
+[#526]: https://github.com/munich-quantum-toolkit/yaqs/pull/526
+[#525]: https://github.com/munich-quantum-toolkit/yaqs/pull/525
 [#524]: https://github.com/munich-quantum-toolkit/yaqs/pull/524
-[#497]: https://github.com/munich-quantum-toolkit/yaqs/pull/497
 [#519]: https://github.com/munich-quantum-toolkit/yaqs/pull/519
 [#518]: https://github.com/munich-quantum-toolkit/yaqs/pull/518
 [#516]: https://github.com/munich-quantum-toolkit/yaqs/pull/516
 [#514]: https://github.com/munich-quantum-toolkit/yaqs/pull/514
 [#508]: https://github.com/munich-quantum-toolkit/yaqs/pull/508
-[#528]: https://github.com/munich-quantum-toolkit/yaqs/pull/528
-[#526]: https://github.com/munich-quantum-toolkit/yaqs/pull/526
 [#506]: https://github.com/munich-quantum-toolkit/yaqs/pull/506
-[#288]: https://github.com/munich-quantum-toolkit/yaqs/pull/288
+[#497]: https://github.com/munich-quantum-toolkit/yaqs/pull/497
 [#482]: https://github.com/munich-quantum-toolkit/yaqs/pull/482
 [#481]: https://github.com/munich-quantum-toolkit/yaqs/pull/481
-[#476]: https://github.com/munich-quantum-toolkit/yaqs/pull/476
 [#479]: https://github.com/munich-quantum-toolkit/yaqs/pull/479
 [#477]: https://github.com/munich-quantum-toolkit/yaqs/pull/477
+[#476]: https://github.com/munich-quantum-toolkit/yaqs/pull/476
 [#475]: https://github.com/munich-quantum-toolkit/yaqs/pull/475
 [#467]: https://github.com/munich-quantum-toolkit/yaqs/pull/467
 [#465]: https://github.com/munich-quantum-toolkit/yaqs/pull/465
-[#396]: https://github.com/munich-quantum-toolkit/yaqs/pull/396
-[#364]: https://github.com/munich-quantum-toolkit/yaqs/pull/364
 [#464]: https://github.com/munich-quantum-toolkit/yaqs/pull/464
 [#458]: https://github.com/munich-quantum-toolkit/yaqs/pull/458
 [#457]: https://github.com/munich-quantum-toolkit/yaqs/pull/457
@@ -400,11 +405,12 @@ for previous changelogs._
 [#428]: https://github.com/munich-quantum-toolkit/yaqs/pull/428
 [#426]: https://github.com/munich-quantum-toolkit/yaqs/pull/426
 [#422]: https://github.com/munich-quantum-toolkit/yaqs/pull/422
-[#220]: https://github.com/munich-quantum-toolkit/yaqs/pull/220
 [#420]: https://github.com/munich-quantum-toolkit/yaqs/pull/420
 [#409]: https://github.com/munich-quantum-toolkit/yaqs/pull/409
-[#344]: https://github.com/munich-quantum-toolkit/yaqs/pull/344
 [#400]: https://github.com/munich-quantum-toolkit/yaqs/pull/400
+[#396]: https://github.com/munich-quantum-toolkit/yaqs/pull/396
+[#364]: https://github.com/munich-quantum-toolkit/yaqs/pull/364
+[#344]: https://github.com/munich-quantum-toolkit/yaqs/pull/344
 [#339]: https://github.com/munich-quantum-toolkit/yaqs/pull/339
 [#338]: https://github.com/munich-quantum-toolkit/yaqs/pull/338
 [#337]: https://github.com/munich-quantum-toolkit/yaqs/pull/337
@@ -421,12 +427,14 @@ for previous changelogs._
 [#308]: https://github.com/munich-quantum-toolkit/yaqs/pull/308
 [#304]: https://github.com/munich-quantum-toolkit/yaqs/pull/304
 [#298]: https://github.com/munich-quantum-toolkit/yaqs/pull/298
-[#216]: https://github.com/munich-quantum-toolkit/yaqs/pull/216
 [#290]: https://github.com/munich-quantum-toolkit/yaqs/pull/290
+[#288]: https://github.com/munich-quantum-toolkit/yaqs/pull/288
 [#280]: https://github.com/munich-quantum-toolkit/yaqs/pull/280
 [#278]: https://github.com/munich-quantum-toolkit/yaqs/pull/278
 [#274]: https://github.com/munich-quantum-toolkit/yaqs/pull/274
 [#261]: https://github.com/munich-quantum-toolkit/yaqs/pull/261
+[#220]: https://github.com/munich-quantum-toolkit/yaqs/pull/220
+[#216]: https://github.com/munich-quantum-toolkit/yaqs/pull/216
 [#214]: https://github.com/munich-quantum-toolkit/yaqs/pull/214
 [#213]: https://github.com/munich-quantum-toolkit/yaqs/pull/213
 [#212]: https://github.com/munich-quantum-toolkit/yaqs/pull/212
@@ -450,3 +458,4 @@ for previous changelogs._
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Common Changelog]: https://common-changelog.org
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
+[munich-quantum-toolkit/workflows]: https://github.com/munich-quantum-toolkit/workflows

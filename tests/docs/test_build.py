@@ -9,17 +9,13 @@
 
 from __future__ import annotations
 
-import json
-import os
 import re
 import runpy
-import shlex
 import shutil
 import subprocess
 import sys
 import zlib
 from pathlib import Path
-from string import Template
 
 import pytest
 
@@ -50,42 +46,6 @@ def _write_configuration(source: Path, extensions: list[str], extra: str = "") -
     )
 
 
-def test_documentation_ci_uses_executed_outputs() -> None:
-    """The documentation check consumes outputs from this run's example execution."""
-    yaml = pytest.importorskip("yaml")
-    workflow = Path(__file__).parents[2] / ".github" / "workflows" / "ci.yml"
-    jobs = yaml.safe_load(workflow.read_text())["jobs"]
-    check = jobs["docs-check"]
-    dependencies = check["needs"]
-    if isinstance(dependencies, str):
-        dependencies = [dependencies]
-    assert "docs-execute" in dependencies
-
-    upload = next(
-        step
-        for step in jobs["docs-execute"]["steps"]
-        if step.get("uses", "").startswith("actions/upload-artifact@")
-        and "docs/_outputs" in step["with"]["path"].splitlines()
-    )
-    steps = check["steps"]
-    download_index, download = next(
-        (index, step)
-        for index, step in enumerate(steps)
-        if step.get("uses", "").startswith("actions/download-artifact@")
-        and step["with"]["name"] == upload["with"]["name"]
-    )
-    check_index = next(index for index, step in enumerate(steps) if "-s docs-check" in step.get("run", ""))
-    assert download_index < check_index
-    assert not download.get("continue-on-error", False)
-    assert download["with"].get("run-id", "${{ github.run_id }}") == "${{ github.run_id }}"
-    assert download["with"].get("repository", "${{ github.repository }}") == "${{ github.repository }}"
-    paths = upload["with"]["path"].splitlines()
-    output = Path("docs/_outputs")
-    assert output.as_posix() in paths
-    artifact_root = Path(os.path.commonpath(paths))
-    assert Path(download["with"]["path"]) / output.relative_to(artifact_root) == output
-
-
 def test_api_reference_covers_supported_package_imports() -> None:
     """All documented package exports have entries in the curated reference."""
     pytest.importorskip("pybtex")
@@ -94,7 +54,7 @@ def test_api_reference_covers_supported_package_imports() -> None:
     for module in (yaqs, memory, noise):
         prefix = module.__name__ + "."
         documented = {name.removeprefix(prefix) for name in public_api if name.rsplit(".", 1)[0] == module.__name__}
-        assert documented == set(module.__all__) - {"__version__", "version_info"}
+        assert documented == set(module.__all__)
 
 
 @pytest.mark.parametrize("missing_source", [False, True])
@@ -141,182 +101,6 @@ def test_included_release_links(tmp_path: Path, *, missing_source: bool) -> None
         in (output / "CHANGELOG.html").read_text()
     )
     assert 'href="guide.html#time-dependent-hamiltonians"' in (output / "UPGRADING.html").read_text()
-
-
-def test_html_and_markdown_share_notebook_execution(tmp_path: Path) -> None:
-    """Publishing restores both formats from saved outputs without starting a kernel."""
-    pytest.importorskip("sphinx")
-    pytest.importorskip("myst_nb")
-    pytest.importorskip("sphinx_llm.txt")
-    pytest.importorskip("pybtex")
-    yaml = pytest.importorskip("yaml")
-
-    source = tmp_path / "docs"
-    source.mkdir()
-    _write_configuration(source, ["myst_nb", "sphinx_llm.txt", "yaqs_api", "yaqs_examples"])
-    records = tmp_path / "executions.jsonl"
-    (source / "index.md").write_text(
-        "---\nfile_format: mystnb\nkernelspec:\n  name: python3\nlanguage_info:\n  name: python\n---\n\n"
-        "# Executable documentation\n\n"
-        "```{code-cell} ipython3\n"
-        "import json\n"
-        "import os\n"
-        "from pathlib import Path\n"
-        "import numba\n"
-        "import numpy as np\n"
-        "from threadpoolctl import threadpool_info\n"
-        "from mqt.yaqs import Simulator\n\n"
-        "from IPython.display import SVG, display\n\n"
-        "np.eye(4) @ np.eye(4)\n"
-        "record = {\n"
-        '    "thread_limits": {name: os.environ[name] for name in (\n'
-        '        "MKL_NUM_THREADS", "NUMBA_NUM_THREADS", "NUMEXPR_NUM_THREADS",\n'
-        '        "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",\n'
-        "    )},\n"
-        '    "numba_threads": numba.get_num_threads(),\n'
-        '    "blas_threads": [pool["num_threads"] for pool in threadpool_info()],\n'
-        '    "workers": Simulator(show_progress=False).max_workers,\n'
-        "}\n"
-        f"with Path({str(records)!r}).open('a') as stream:\n"
-        "    stream.write(json.dumps(record) + '\\n')\n"
-        'print("NOTEBOOK_RESULT_" + str(6 * 7))\n'
-        'display(SVG(\'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">'
-        '<circle cx="8" cy="8" r="4"/></svg>\'))\n'
-        "```\n"
-    )
-    output = tmp_path / "_build" / "html"
-    environment = os.environ.copy()
-    for name in (
-        "MKL_NUM_THREADS",
-        "NUMBA_NUM_THREADS",
-        "NUMEXPR_NUM_THREADS",
-        "OMP_NUM_THREADS",
-        "OPENBLAS_NUM_THREADS",
-        "YAQS_MAX_WORKERS",
-        "PYTEST_XDIST_WORKER",
-    ):
-        environment.pop(name, None)
-    environment["IPYTHONDIR"] = str(tmp_path / ".ipython")
-    environment["JUPYTER_RUNTIME_DIR"] = str(tmp_path / ".jupyter")
-    environment["READTHEDOCS_VIRTUALENV_PATH"] = sys.prefix
-    environment["READTHEDOCS_OUTPUT"] = str(output.parent)
-    environment["YAQS_DOCS_CACHE"] = str(tmp_path / "notebook-cache")
-    configuration = yaml.safe_load((Path(__file__).parents[2] / ".readthedocs.yaml").read_text())
-    command = configuration["build"]["jobs"]["build"]["html"][0]
-    generated = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true] - sys.executable is trusted.
-        [Template(argument).substitute(environment) for argument in shlex.split(command)],
-        cwd=tmp_path,
-        env={**environment, "YAQS_DOCS_EXECUTE": "1"},
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    assert generated.returncode == 0, generated.stdout + generated.stderr
-    assert (source / "_outputs" / "index.ipynb").is_file()
-    assert (source / "_outputs" / "manifest.json").is_file()
-    shutil.rmtree(output.parent)
-    shutil.rmtree(source / "_build")
-    shutil.rmtree(environment["YAQS_DOCS_CACHE"])
-    # Prose changes must appear beside the saved outputs without invalidating them.
-    index = source / "index.md"
-    index.write_text(
-        index.read_text().replace("# Executable documentation", "# Updated documentation\n\nRevised guide text.")
-    )
-    environment.pop("YAQS_DOCS_EXECUTE", None)
-    completed = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true] - sys.executable is trusted.
-        [Template(argument).substitute(environment) for argument in shlex.split(command)],
-        cwd=tmp_path,
-        env=environment,
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-
-    assert completed.returncode == 0, completed.stdout + completed.stderr
-    assert "WARNING:" not in completed.stdout + completed.stderr
-    child_log = re.search(r"Subprocess output available at: (.+)", completed.stdout)
-    assert child_log is not None, completed.stdout
-    assert "WARNING:" not in Path(child_log[1].strip()).read_text(encoding="utf-8")
-    runs = [json.loads(line) for line in records.read_text().splitlines()]
-    assert len(runs) == 1
-    assert all(limit == "1" for limit in runs[0]["thread_limits"].values())
-    assert runs[0]["numba_threads"] == 1
-    assert 1 <= runs[0]["workers"] <= 2
-    assert all(threads == 1 for threads in runs[0]["blas_threads"])
-    for artifact in ("index.html", "index.html.md", "llms-full.txt"):
-        assert "NOTEBOOK_RESULT_42" in (output / artifact).read_text()
-    markdown = (output / "index.html.md").read_text()
-    figures = re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", markdown)
-    assert len(figures) == 1, markdown
-    assert (output / figures[0]).is_file()
-    assert figures[0] in (output / "index.html").read_text()
-    assert "image/svg+xml" not in markdown
-    assert "Updated documentation" in (output / "index.html").read_text()
-
-    package = tmp_path / "src" / "example.py"
-    package.parent.mkdir()
-    saved = source / "_outputs" / "index.ipynb"
-    original_source = index.read_text()
-    original_output = saved.read_text()
-    invalid_inputs = (
-        (index, original_source.replace("6 * 7", "6 * 8"), "stale example outputs"),
-        (
-            index,
-            original_source.replace("language_info:", "mystnb:\n  execution_mode: force\nlanguage_info:"),
-            "requires",
-        ),
-        (package, "changed = True\n", "package code or dependencies"),
-        (tmp_path / "uv.lock", "changed dependencies\n", "package code or dependencies"),
-        (source / "_outputs" / "manifest.json", None, "Missing or invalid example output manifest"),
-        (saved, None, "Missing or changed saved notebook"),
-        (saved, original_output + "\n", "Missing or changed saved notebook"),
-        (source / "conf.py", (source / "conf.py").read_text() + '\nnb_execution_mode = "force"\n', "requires"),
-    )
-    for path, replacement, message in invalid_inputs:
-        previous = path.read_text() if path.exists() else None
-        if replacement is None:
-            path.unlink()
-        else:
-            path.write_text(replacement)
-        commands = [[sys.executable, "-m", "sphinx", "-E", "-W", "-b", "html", str(source), str(output)]]
-        if message != "package code or dependencies":
-            commands.append([Template(argument).substitute(environment) for argument in shlex.split(command)])
-        for build_command in commands:
-            rejected = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true] - sys.executable is trusted.
-                build_command,
-                cwd=tmp_path,
-                env=environment,
-                check=False,
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            assert rejected.returncode != 0, str(path)
-            assert message in rejected.stdout + rejected.stderr
-            assert len(records.read_text().splitlines()) == 1
-        if previous is None:
-            path.unlink()
-        else:
-            path.write_text(previous)
-
-    # RTD can publish intact snapshots while CI checks the current runtime.
-    package.write_text("changed = True\n")
-    (tmp_path / "uv.lock").write_text("changed dependencies\n")
-    published = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true] - sys.executable is trusted.
-        [Template(argument).substitute(environment) for argument in shlex.split(command)],
-        cwd=tmp_path,
-        env=environment,
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    assert published.returncode == 0, published.stdout + published.stderr
-    assert "different package or dependency revision" in published.stdout
-    assert "NOTEBOOK_RESULT_42" in (output / "index.html").read_text()
-    assert len(records.read_text().splitlines()) == 1
 
 
 @pytest.mark.parametrize(
