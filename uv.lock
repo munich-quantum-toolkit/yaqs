@@ -1758,7 +1758,7 @@ dev = [
 docs = [
     { name = "furo" },
     { name = "myst-nb" },
-    { name = "qiskit", extra = ["visualization"] },
+    { name = "qiskit", extra = ["qasm3-import", "visualization"] },
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
@@ -1813,7 +1813,7 @@ dev = [
 docs = [
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "myst-nb", specifier = ">=1.4" },
-    { name = "qiskit", extras = ["visualization"], specifier = ">=2.1,<3" },
+    { name = "qiskit", extras = ["qasm3-import", "visualization"], specifier = ">=2.1,<3" },
     { name = "sphinx", specifier = ">=9" },
     { name = "sphinx-autoapi", specifier = ">=3.6" },
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
@@ -2949,6 +2949,9 @@ wheels = [
 ]
 
 [package.optional-dependencies]
+qasm3-import = [
+    { name = "qiskit-qasm3-import" },
+]
 visualization = [
     { name = "matplotlib" },
     { name = "pillow" },
