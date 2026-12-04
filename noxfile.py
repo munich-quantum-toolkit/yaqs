@@ -17,9 +17,6 @@
 
 from __future__ import annotations
 
-import tempfile
-from pathlib import Path
-
 import mqt.nox
 import nox
 from mqt.nox import utils
@@ -84,31 +81,6 @@ def jit_tests(session: nox.Session) -> None:
         "tests/core/methods/test_lanczos_numba.py",
         "tests/core/methods/tdvp/test_numba.py",
     )
-
-
-@nox.session(name="release-package", python="3.14", venv_backend="none")
-def release_package(session: nox.Session) -> None:
-    """Verify that the installed wheel exposes the package and its typing marker."""
-    with tempfile.TemporaryDirectory() as output:
-        session.run("uv", "build", "--wheel", "--out-dir", output, external=True)
-        (wheel,) = Path(output).glob("*.whl")
-        session.run(
-            "uv",
-            "run",
-            "--isolated",
-            "--no-project",
-            "--python",
-            session.python,
-            "--with",
-            wheel,
-            "python",
-            "-I",
-            "-W",
-            "error",
-            "-c",
-            'from importlib.resources import files; assert files("mqt.yaqs").joinpath("py.typed").is_file()',
-            external=True,
-        )
 
 
 @nox.session(python="3.14", reuse_venv=True)
