@@ -83,7 +83,8 @@ nitpicky = True
 
 exclude_patterns = [
     "_build",
-    "**.ipynb_checkpoints",
+    ".ipynb_checkpoints",
+    "**/.ipynb_checkpoints",
     "**.jupyter_cache",
     "**jupyter_execute",
     "Thumbs.db",
