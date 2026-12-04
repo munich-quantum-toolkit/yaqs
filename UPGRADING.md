@@ -6,6 +6,12 @@ of changes including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+### Python version queries
+
+This release removes the attributes for querying the version of the Python
+package, `mqt.yaqs.__version__` and `mqt.yaqs.version_info`. Use
+`importlib.metadata.version("mqt-yaqs")` to query the installed version.
+
 ## [0.7.0]
 
 ### Breaking: presets
