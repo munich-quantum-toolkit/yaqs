@@ -30,6 +30,11 @@ releases may include breaking changes.
 - fixed gate sites in circuits with several quantum registers or none ([#641])
   ([**@Pouri96**])
 
+### Removed
+
+- remove the attributes for querying the version of the Python package ([#702])
+  ([**@denialhaag**])
+
 ## [0.7.0] - 2026-10-13
 
 _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#070)._

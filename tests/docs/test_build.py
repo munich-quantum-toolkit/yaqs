@@ -54,7 +54,7 @@ def test_api_reference_covers_supported_package_imports() -> None:
     for module in (yaqs, memory, noise):
         prefix = module.__name__ + "."
         documented = {name.removeprefix(prefix) for name in public_api if name.rsplit(".", 1)[0] == module.__name__}
-        assert documented == set(module.__all__) - {"__version__", "version_info"}
+        assert documented == set(module.__all__)
 
 
 @pytest.mark.parametrize("missing_source", [False, True])
