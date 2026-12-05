@@ -71,7 +71,7 @@ python -m pip install mqt.yaqs
 Verify the installation:
 
 ```console
-python -c "import mqt.yaqs; print(mqt.yaqs.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.yaqs'))"
 ```
 
 This prints the installed package version.
