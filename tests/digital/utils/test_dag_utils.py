@@ -497,7 +497,7 @@ class _CustomNamedUnitary(Gate):
     def __init__(self) -> None:
         super().__init__("custom", 1, [])
 
-    def to_matrix(self) -> np.ndarray:  # ruff:ignore[no-self-use]
+    def to_matrix(self) -> np.ndarray:  # ruff:ignore[unused-self]
         return np.array([[0, 1], [1, 0]], dtype=np.complex128)
 
 

@@ -7,7 +7,7 @@
 
 """Tests for :class:`mqt.yaqs.core.data_structures.mps.MPS`."""
 
-# ruff:file-ignore[non-lowercase-variable-in-function, private-member-access, no-self-use]
+# ruff:file-ignore[non-lowercase-variable-in-function, private-member-access, unused-self]
 
 from __future__ import annotations
 

@@ -1836,7 +1836,7 @@ def test_analog_run_rejects_mpo_operator() -> None:
     )
     sim = Simulator(show_progress=False)
     with pytest.raises(TypeError, match="Analog simulation requires a Hamiltonian operator"):
-        sim.run(state, cast(Any, mpo), params, None)  # ruff:ignore[runtime-cast-value]  # cast is required to exercise the runtime TypeError guard for non-Hamiltonian operators
+        sim.run(state, cast(Any, mpo), params, None)  # ruff:ignore[cast-with-unquoted-type]  # cast is required to exercise the runtime TypeError guard for non-Hamiltonian operators
 
 
 def test_analog_run_rejects_non_state_initial_state() -> None:
@@ -1849,7 +1849,7 @@ def test_analog_run_rejects_non_state_initial_state() -> None:
     )
     sim = Simulator(show_progress=False)
     with pytest.raises(TypeError, match="Analog simulation requires initial_state to be a list or State"):
-        sim.run(cast(Any, MPS(2, state="zeros")), h, params, None)  # ruff:ignore[runtime-cast-value]  # cast is required to exercise the runtime TypeError guard for non-State initial states
+        sim.run(cast(Any, MPS(2, state="zeros")), h, params, None)  # ruff:ignore[cast-with-unquoted-type]  # cast is required to exercise the runtime TypeError guard for non-State initial states
 
 
 def test_analog_run_accepts_matrix_hamiltonian_with_mps_state() -> None:

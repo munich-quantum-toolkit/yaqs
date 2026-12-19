@@ -515,7 +515,7 @@ class MemoryCharacterizer:
             _execution=self._execution,
         )
 
-    def predict(  # ruff:ignore[no-self-use] -- public instance API
+    def predict(  # ruff:ignore[unused-self] -- public instance API
         self,
         target: Any,
         rho0: np.ndarray,

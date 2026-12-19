@@ -18,7 +18,7 @@ respective Hamiltonians.
 from __future__ import annotations
 
 # ignore non-lowercase argument names for physics notation
-# ruff:file-ignore[invalid-argument-name]
+# ruff:file-ignore[non-lowercase-parameter-name]
 import numpy as np
 from qiskit.circuit import QuantumCircuit, QuantumRegister
 

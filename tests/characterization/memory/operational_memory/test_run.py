@@ -5,7 +5,7 @@
 #
 # Licensed under the MIT License
 
-# ruff:file-ignore[no-self-use] -- protocol-style dummy backend; white-box rollout test
+# ruff:file-ignore[unused-self] -- protocol-style dummy backend; white-box rollout test
 
 """Tests for operational-memory orchestration (:mod:`run`)."""
 
