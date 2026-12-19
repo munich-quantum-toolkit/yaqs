@@ -148,7 +148,7 @@ def test_exact_run_memory_characterization_builds_static_ctx_internally(monkeypa
         calls["ctx_args"] = (operator, sim_params, noise_model)
         return "CTX"
 
-    def _fake_simulate_sequences(**kwargs) -> np.ndarray | tuple[np.ndarray, list[dict[str, object]]]:  # ruff:ignore[missing-type-kwargs]
+    def _fake_simulate_sequences(**kwargs) -> np.ndarray | tuple[np.ndarray, list[dict[str, object]]]:  # ruff:ignore[unannotated-kwargs]
         calls["simulate_kwargs"] = kwargs
         n_tot = len(kwargs["intervention_steps_list"])
         packed = np.zeros((n_tot, 8), dtype=np.float32)
@@ -262,7 +262,7 @@ def test_exact_backend_rejects_incompatible_dense_state_size() -> None:
 def test_exact_diagnostics_use_complete_branch_weights(monkeypatch: pytest.MonkeyPatch) -> None:
     """simulate_exact uses the final cumulative probability, including future outcomes."""
 
-    def _fake_simulate(**kwargs) -> tuple[np.ndarray, list[dict[str, object]]]:  # ruff:ignore[missing-type-kwargs]
+    def _fake_simulate(**kwargs) -> tuple[np.ndarray, list[dict[str, object]]]:  # ruff:ignore[unannotated-kwargs]
         n_tot = len(kwargs["intervention_steps_list"])
         simulation_diagnostics = cast(
             "list[dict[str, object]]",

@@ -478,7 +478,7 @@ class MPO:
         Raises:
             ValueError: If ``tensors`` is empty, nonnumeric, nonfinite, has the wrong
                 rank, has unequal physical legs, or has invalid boundary or adjacent bonds.
-        """  # ruff: ignore[docstring-extraneous-exception]
+        """  # ruff: ignore[extraneous-docstring-exception]
         self.tensors = _prepare_mpo_tensors(tensors, transpose=transpose)
         self.length = len(self.tensors)
         self.physical_dimension = self.tensors[0].shape[0]
@@ -783,7 +783,7 @@ class MPO:
     def ising(
         cls,
         length: int,
-        J: float,  # ruff:ignore[invalid-argument-name]
+        J: float,  # ruff:ignore[non-lowercase-parameter-name]
         g: float,
         *,
         bc: str = "open",
@@ -824,9 +824,9 @@ class MPO:
     def heisenberg(
         cls,
         length: int,
-        Jx: float,  # ruff:ignore[invalid-argument-name]
-        Jy: float,  # ruff:ignore[invalid-argument-name]
-        Jz: float,  # ruff:ignore[invalid-argument-name]
+        Jx: float,  # ruff:ignore[non-lowercase-parameter-name]
+        Jy: float,  # ruff:ignore[non-lowercase-parameter-name]
+        Jz: float,  # ruff:ignore[non-lowercase-parameter-name]
         h: float = 0.0,
         *,
         bc: str = "open",

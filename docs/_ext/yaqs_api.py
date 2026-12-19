@@ -103,7 +103,7 @@ def _public_imports(
     what: str,
     name: str,
     obj: PythonObject,
-    skip: bool,  # ruff: ignore[boolean-type-hint-positional-argument] - Sphinx calls event handlers positionally.
+    skip: bool,  # ruff: ignore[boolean-annotated-positional-parameter] - Sphinx calls event handlers positionally.
     options: list[str],
 ) -> bool | None:
     """Select API entries and list supported imports without duplicate descriptions.
